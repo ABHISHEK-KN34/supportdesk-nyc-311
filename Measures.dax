@@ -1,0 +1,10 @@
+DEFINE
+    MEASURE 'Category'[Total requests] = SUM('Category'[requests])
+    MEASURE 'Category'[Measured closures] = SUM('Category'[measured])
+    MEASURE 'Category'[Over 48 hours] = SUM('Category'[over_48h])
+    MEASURE 'Category'[Long wait share] = DIVIDE([Over 48 hours], [Measured closures])
+    MEASURE 'Borough'[Borough total requests] = SUM('Borough'[requests])
+    MEASURE 'Borough'[Borough measured closures] = SUM('Borough'[measured])
+    MEASURE 'Borough'[Borough over 48 hours] = SUM('Borough'[over_48h])
+    MEASURE 'Borough'[Borough long wait share] = DIVIDE([Borough over 48 hours], [Borough measured closures])
+EVALUATE ROW("Requests", [Total requests], "Long waits", [Over 48 hours], "Share", [Long wait share])

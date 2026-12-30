@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SupportDesk"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8910fb98-f6f2-4a1e-a895-dc67c924dc27"
+  }
+}

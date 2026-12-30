@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "5ad461c489d944bdb711",
+  "displayName": "02  Missed collections",
+  "displayOption": "FitToPage",
+  "height": 850,
+  "width": 1440
+}

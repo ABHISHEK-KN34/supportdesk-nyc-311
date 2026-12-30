@@ -1,0 +1,154 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Category",
+        "columns": [
+          {
+            "name": "complaint_type",
+            "sourceColumn": "complaint_type",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "requests",
+            "sourceColumn": "requests",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "measured",
+            "sourceColumn": "measured",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "over_48h",
+            "sourceColumn": "over_48h",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total requests",
+            "expression": "SUM('Category'[requests])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Measured closures",
+            "expression": "SUM('Category'[measured])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Over 48 hours",
+            "expression": "SUM('Category'[over_48h])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Long wait share",
+            "expression": "DIVIDE([Over 48 hours], [Measured closures])",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Category",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Binary.FromText(\"Y29tcGxhaW50X3R5cGUscmVxdWVzdHMsbWVhc3VyZWQsdW5tZWFzdXJlZCxvdmVyXzQ4aCxvdmVyXzQ4aF9wY3QNCk1pc3NlZCBDb2xsZWN0aW9uLDc3Niw3NzYsMCw0OTEsNjMuMw0KU25vdyBvciBJY2UsMTA3NiwxMDc2LDAsNDg1LDQ1LjENCklsbGVnYWwgRHVtcGluZyw1ODcsNTg2LDEsMzM0LDU3LjANCkdyYWZmaXRpLDM2MywzNjMsMCwyOTksODIuNA0KRGVyZWxpY3QgVmVoaWNsZXMsNzk0LDc5MywxLDE1NiwxOS43DQpEaXJ0eSBDb25kaXRpb24sOTQ3LDk0Myw0LDEzMSwxMy45DQpEZWFkIEFuaW1hbCwxNDQsMTQ0LDAsNzEsNDkuMw0KSWxsZWdhbCBQb3N0aW5nLDEwNiwxMDYsMCw2Miw1OC41DQpPYnN0cnVjdGlvbiwzMDYsMzA0LDIsNTksMTkuNA0KTGl0dGVyIEJhc2tldCBSZXF1ZXN0LDY0LDY0LDAsNDMsNjcuMg0KU2FuaXRhdGlvbiBXb3JrZXIgb3IgVmVoaWNsZSBDb21wbGFpbnQsNjIsNjEsMSwzOCw2Mi4zDQpTdHJlZXQgU3dlZXBpbmcgQ29tcGxhaW50LDg3LDg3LDAsMzcsNDIuNQ0KUmVzaWRlbnRpYWwgRGlzcG9zYWwgQ29tcGxhaW50LDI1OSwyNTksMCwzMSwxMi4wDQpIaWdod2F5IENvbmRpdGlvbiwxOSwxOSwwLDE5LDEwMC4wDQpBYmFuZG9uZWQgQmlrZSwyMiwyMiwwLDE4LDgxLjgNCkR1bXBzdGVyIENvbXBsYWludCwzMiwzMiwwLDEzLDQwLjYNCkxpdHRlciBCYXNrZXQgQ29tcGxhaW50LDksOSwwLDUsNTUuNg0KTG90IENvbmRpdGlvbiwxMSw0LDcsMyw3NS4wDQpDb21tZXJjaWFsIERpc3Bvc2FsIENvbXBsYWludCwzNCwzNCwwLDEsMi45DQpJbnN0aXR1dGlvbiBEaXNwb3NhbCBDb21wbGFpbnQsMSwxLDAsMSwxMDAuMA0KVmVuZG9yIEVuZm9yY2VtZW50LDM1NSwzNTUsMCwwLDAuMA0K\", BinaryEncoding.Base64), [Delimiter=\",\", Encoding=65001]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Types = Table.TransformColumnTypes(Headers, {{\"complaint_type\", type text}, {\"requests\", Int64.Type}, {\"measured\", Int64.Type}, {\"over_48h\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Borough",
+        "columns": [
+          {
+            "name": "borough",
+            "sourceColumn": "borough",
+            "dataType": "string",
+            "summarizeBy": "none",
+            "isHidden": false
+          },
+          {
+            "name": "requests",
+            "sourceColumn": "requests",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "measured",
+            "sourceColumn": "measured",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "over_48h",
+            "sourceColumn": "over_48h",
+            "dataType": "int64",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "Borough total requests",
+            "expression": "SUM('Borough'[requests])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Borough measured closures",
+            "expression": "SUM('Borough'[measured])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Borough over 48 hours",
+            "expression": "SUM('Borough'[over_48h])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Borough long wait share",
+            "expression": "DIVIDE([Borough over 48 hours], [Borough measured closures])",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Borough",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(Binary.FromText(\"Ym9yb3VnaCxyZXF1ZXN0cyxtZWFzdXJlZCxvdmVyXzQ4aCxvdmVyXzQ4aF9wY3Qsdm9sdW1lX3Jhbmssd2FpdF9yYW5rDQpCUk9PS0xZTiwyMTgsMjE4LDEyMyw1Ni40LDEsMQ0KU1RBVEVOIElTTEFORCwxNzUsMTc1LDEyMSw2OS4xLDMsMg0KUVVFRU5TLDE5NywxOTcsMTE1LDU4LjQsMiwzDQpNQU5IQVRUQU4sMTAxLDEwMSw3MCw2OS4zLDQsNA0KQlJPTlgsODUsODUsNjIsNzIuOSw1LDUNCg==\", BinaryEncoding.Base64), [Delimiter=\",\", Encoding=65001]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Types = Table.TransformColumnTypes(Headers, {{\"borough\", type text}, {\"requests\", Int64.Type}, {\"measured\", Int64.Type}, {\"over_48h\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Types"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

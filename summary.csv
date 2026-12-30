@@ -1,0 +1,22 @@
+complaint_type,requests,measured,unmeasured,over_48h,over_48h_pct
+Missed Collection,776,776,0,491,63.3
+Snow or Ice,1076,1076,0,485,45.1
+Illegal Dumping,587,586,1,334,57.0
+Graffiti,363,363,0,299,82.4
+Derelict Vehicles,794,793,1,156,19.7
+Dirty Condition,947,943,4,131,13.9
+Dead Animal,144,144,0,71,49.3
+Illegal Posting,106,106,0,62,58.5
+Obstruction,306,304,2,59,19.4
+Litter Basket Request,64,64,0,43,67.2
+Sanitation Worker or Vehicle Complaint,62,61,1,38,62.3
+Street Sweeping Complaint,87,87,0,37,42.5
+Residential Disposal Complaint,259,259,0,31,12.0
+Highway Condition,19,19,0,19,100.0
+Abandoned Bike,22,22,0,18,81.8
+Dumpster Complaint,32,32,0,13,40.6
+Litter Basket Complaint,9,9,0,5,55.6
+Lot Condition,11,4,7,3,75.0
+Commercial Disposal Complaint,34,34,0,1,2.9
+Institution Disposal Complaint,1,1,0,1,100.0
+Vendor Enforcement,355,355,0,0,0.0
